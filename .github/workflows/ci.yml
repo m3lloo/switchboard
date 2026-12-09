@@ -87,7 +87,7 @@ jobs:
         if: steps.check.outputs.needed == 'true'
         run: |
           pip install -r backend/requirements.txt pyinstaller
-          pyinstaller --noconfirm --onefile --uac-admin --name Switchboard --add-data "frontend/dist;frontend/dist" backend/app.py
+          pyinstaller --noconfirm --onefile --noconsole --uac-admin --name Switchboard --add-data "frontend/dist;frontend/dist" backend/app.py
       - name: Build installer
         if: steps.check.outputs.needed == 'true'
         run: |
