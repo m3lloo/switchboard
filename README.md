@@ -6,6 +6,7 @@ A local tool for switching Windows optimizations on and off. Python Flask backen
 switchboard/
 ├── backend/        Flask API (app.py) and the tweak list (tweaks.py)
 ├── frontend/       React + TypeScript + Vite
+├── site/           Download page (GitHub Pages)
 ├── installer/      Inno Setup script
 └── build.bat       Builds the .exe and the installer (Windows)
 ```
@@ -32,6 +33,11 @@ Flask serves the built frontend on http://127.0.0.1:5000 and opens your browser.
 1. Install Python, Node.js and Inno Setup (make sure `iscc` is on your PATH).
 2. Run `build.bat`.
 3. You get `dist\Switchboard.exe` and `installer-output\Switchboard-Setup.exe`.
+
+## Download page
+
+`site/index.html` is a single page with one download button, published to GitHub Pages by `.github/workflows/pages.yml`.
+The button links to the latest release, so it needs no edits per version. One-time setup: repo Settings -> Pages -> Source: GitHub Actions.
 
 ## Add a new tweak
 
