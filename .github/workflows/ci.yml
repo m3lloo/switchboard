@@ -93,7 +93,8 @@ jobs:
         run: |
           command -v iscc >/dev/null 2>&1 || choco install innosetup -y --no-progress
           ISCC="$(command -v iscc || echo '/c/Program Files (x86)/Inno Setup 6/ISCC.exe')"
-          "$ISCC" "/DAppVersion=$(tr -d '\r\n' < VERSION)" installer/switchboard.iss
+          # Git Bash rewrites /DAppVersion=... as a file path unless path conversion is off for this call.
+          MSYS2_ARG_CONV_EXCL="*" "$ISCC" "/DAppVersion=$(tr -d '\r\n' < VERSION)" installer/switchboard.iss
       - name: Publish release
         if: steps.check.outputs.needed == 'true'
         env:
