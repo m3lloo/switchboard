@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+__pycache__/
+build/
+dist/
+installer-output/
+*.spec
+.env
+.venv/
+.pytest_cache/
+*.log
