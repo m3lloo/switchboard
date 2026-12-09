@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Installer's "Launch Switchboard" no longer fails with "requires elevation" (code 740); it now installs to Program Files on 64-bit Windows.
+
 ### Changed
 - Switchboard now opens in its own desktop window instead of the browser, with no console window.
 

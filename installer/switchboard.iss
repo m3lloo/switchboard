@@ -14,6 +14,7 @@ DefaultGroupName=Switchboard
 OutputDir=..\installer-output
 OutputBaseFilename=Switchboard-Setup
 PrivilegesRequired=admin
+ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma
 SolidCompression=yes
 
@@ -28,4 +29,4 @@ Name: "{group}\Switchboard"; Filename: "{app}\Switchboard.exe"
 Name: "{autodesktop}\Switchboard"; Filename: "{app}\Switchboard.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Switchboard.exe"; Description: "Launch Switchboard"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Switchboard.exe"; Description: "Launch Switchboard"; Flags: nowait postinstall skipifsilent shellexec
