@@ -10,25 +10,13 @@ switchboard/
 └── build.bat       Builds the .exe and the installer (Windows)
 ```
 
-## Develop (two terminals)
+## Develop (one command)
 
-**Terminal 1: backend**
-```
-cd backend
-pip install -r requirements.txt
-python app.py --dev
-```
-
-**Terminal 2: frontend**
-```
-cd frontend
-npm install
-npm run dev
-```
-
-Open http://localhost:5173. Edits to React and Python reload automatically.
+Double-click `dev.bat` (or run `python backend/app.py --dev`). It starts the Flask API and the Vite frontend together
+and opens http://localhost:5173. Edits to React and Python reload automatically. Close the window to stop both.
+Needs Python and Node.js installed. The first run installs the dependencies.
 On macOS or Linux the app runs in demo mode, so you can build the UI anywhere.
-To test real changes on Windows, run the backend terminal as administrator.
+To test real changes on Windows, run it as administrator.
 
 ## Run as a single app
 

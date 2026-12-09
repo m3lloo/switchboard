@@ -10,7 +10,7 @@ Flask backend + React/TypeScript frontend (Vite). Read and follow these skill fi
 - @docs/stack-flask-react.md (Flask + React rules)
 
 Project notes:
-- Run: backend `python backend/app.py --dev`, frontend `cd frontend && npm run dev`.
+- Run: `dev.bat` (or `python backend/app.py --dev`) starts the API and the frontend together.
 - Checks before finishing frontend work: `npx tsc --noEmit` and `npm run build` in `frontend/`.
 - Version source of truth is the root `VERSION` file (`frontend/package.json` mirrors it).
 - No `Co-Authored-By` or "Generated with" attribution lines in commits or PRs, from anyone including the AI.

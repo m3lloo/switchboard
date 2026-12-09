@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import atexit
 import hmac
+import os
 import secrets
+import subprocess
 import sys
 import threading
 import webbrowser
@@ -95,14 +98,26 @@ def assets(name: str):
     return send_from_directory(DIST / "assets", name)
 
 
+def start_frontend_dev_server():
+    """Run Vite next to the API so one command starts the whole dev setup."""
+    frontend = Path(__file__).resolve().parent.parent / "frontend"
+    server = subprocess.Popen("npm run dev", cwd=frontend, shell=True)
+    # taskkill /T also stops node, which npm.cmd starts as a child.
+    atexit.register(lambda: subprocess.run(["taskkill", "/F", "/T", "/PID", str(server.pid)], capture_output=True))
+    threading.Timer(3.0, lambda: webbrowser.open("http://localhost:5173")).start()
+
+
 def main():
     global TOKEN
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dev", action="store_true", help="API only, fixed dev token, auto-reload")
+    parser.add_argument("--dev", action="store_true", help="dev mode: starts the frontend dev server too, fixed dev token, auto-reload")
     args = parser.parse_args()
 
     if args.dev:
         TOKEN = "dev-token"
+        # The reloader restarts this script; only the first (parent) process starts Vite.
+        if "WERKZEUG_RUN_MAIN" not in os.environ:
+            start_frontend_dev_server()
         app.run(HOST, PORT, debug=True)
     else:
         threading.Timer(1.0, lambda: webbrowser.open(f"http://{HOST}:{PORT}")).start()
