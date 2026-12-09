@@ -4,7 +4,7 @@ Flask backend + React/TypeScript frontend (Vite). Read and follow these skill fi
 
 - @docs/developer-mode.md (greeting, version and branch status line)
 - @docs/plan-first.md (plan in phases, wait for approval, build one phase at a time)
-- @docs/git-workflow.md (branches, commits, versioning)
+- @docs/git-workflow.md (single `dev` branch, one PR into `main`, commits, versioning)
 - @docs/ci-cd.md (tests and GitHub Actions)
 - @docs/code-quality.md (clean code)
 - @docs/stack-flask-react.md (Flask + React rules)

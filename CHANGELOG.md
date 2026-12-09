@@ -5,6 +5,7 @@
 ## [0.1.0] - 2026-12-09
 
 ### Added
+- Single long-lived `dev` branch with one standing PR into `main`; CI runs on `dev`.
 - Switchboard: Flask backend, React + TypeScript frontend, Inno Setup installer.
 - Download page (`site/`) published with GitHub Pages.
 - `dev.bat` and `python backend/app.py --dev` start the API and the frontend dev server together.
