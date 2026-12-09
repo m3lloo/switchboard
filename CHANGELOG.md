@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Release shows the installer's SHA-256; the download page explains the SmartScreen warning.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
