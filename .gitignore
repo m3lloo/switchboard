@@ -10,4 +10,3 @@ installer-output/
 .pytest_cache/
 *.log
 docs/
-.vercel/
