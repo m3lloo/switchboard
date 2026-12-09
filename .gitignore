@@ -9,3 +9,5 @@ installer-output/
 .venv/
 .pytest_cache/
 *.log
+docs/
+.vercel/
