@@ -67,7 +67,7 @@ jobs:
         if: steps.check.outputs.needed == 'true'
         run: |
           v="${{ steps.check.outputs.version }}"
-          awk -v v="${v#v}" '$0 ~ "^## \[" v "\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          awk -v h="## [${v#v}]" 'index($0, h) == 1 {f=1; next} substr($0, 1, 4) == "## [" {f=0} f' CHANGELOG.md > notes.md
           test -s notes.md || { echo "CHANGELOG has no entry for $v"; exit 1; }
       - uses: actions/setup-python@v5
         if: steps.check.outputs.needed == 'true'
