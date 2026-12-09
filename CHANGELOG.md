@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Switchboard now opens in its own desktop window instead of the browser, with no console window.
+
 ### Added
 - Release shows the installer's SHA-256; the download page explains the SmartScreen warning.
 

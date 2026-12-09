@@ -14,6 +14,7 @@ from pathlib import Path
 
 from flask import Flask, Response, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
+from werkzeug.serving import make_server
 
 import tweaks
 
@@ -107,6 +108,17 @@ def start_frontend_dev_server():
     threading.Timer(3.0, lambda: webbrowser.open("http://localhost:5173")).start()
 
 
+def run_desktop():
+    """Serve the app on a free local port and show it in a native window."""
+    import webview  # imported here so tests and dev mode don't need a GUI backend
+
+    server = make_server(HOST, 0, app, threaded=True)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    webview.create_window("Switchboard", f"http://{HOST}:{server.server_port}", width=1000, height=760, min_size=(720, 520))
+    webview.start()
+    server.shutdown()
+
+
 def main():
     global TOKEN
     parser = argparse.ArgumentParser()
@@ -120,8 +132,7 @@ def main():
             start_frontend_dev_server()
         app.run(HOST, PORT, debug=True)
     else:
-        threading.Timer(1.0, lambda: webbrowser.open(f"http://{HOST}:{PORT}")).start()
-        app.run(HOST, PORT)
+        run_desktop()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Switchboard
 
-A local tool for switching Windows optimizations on and off. Python Flask backend, TypeScript React frontend.
+A Windows desktop app for switching optimizations on and off. Python Flask backend, TypeScript React frontend.
 
 ```
 switchboard/
@@ -19,14 +19,15 @@ Needs Python and Node.js installed. The first run installs the dependencies.
 On macOS or Linux the app runs in demo mode, so you can build the UI anywhere.
 To test real changes on Windows, run it as administrator.
 
-## Run as a single app
+## Run as a desktop app
 
 ```
 cd frontend && npm install && npm run build && cd ..
 python backend/app.py
 ```
 
-Flask serves the built frontend on http://127.0.0.1:5000 and opens your browser.
+Opens Switchboard in its own native window (Edge WebView2, already part of Windows 10/11). Closing the window quits the app.
+The server inside only listens on a free port on 127.0.0.1.
 
 ## Package for users (Windows)
 
