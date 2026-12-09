@@ -22,6 +22,9 @@
     .download:hover { background: var(--accent-hover); }
     .download:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     small { display: block; margin-top: 16px; color: var(--muted); }
+    details { margin-top: 28px; text-align: left; color: var(--muted); font-size: 0.9rem; }
+    summary { cursor: pointer; text-align: center; }
+    details ol { margin: 12px 0 0; padding-left: 1.25rem; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -30,6 +33,14 @@
     <p>Switch Windows optimizations on and off.</p>
     <a class="download" href="https://github.com/m3lloo/switchboard/releases/latest/download/Switchboard-Setup.exe">Download for Windows</a>
     <small id="version">Windows 10 and 11</small>
+    <details>
+      <summary>Windows says it can't verify the file?</summary>
+      <ol>
+        <li>The installer is new and not code-signed yet, so SmartScreen warns about any file it hasn't seen often.</li>
+        <li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Optional: compare the SHA-256 on the <a href="https://github.com/m3lloo/switchboard/releases/latest" style="color:var(--accent)">release page</a> with <code>certutil -hashfile Switchboard-Setup.exe SHA256</code>.</li>
+      </ol>
+    </details>
   </main>
   <script>
     fetch("https://api.github.com/repos/m3lloo/switchboard/releases/latest")

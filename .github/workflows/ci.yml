@@ -101,5 +101,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="${{ steps.check.outputs.version }}"
-          gh release create "$v" installer-output/Switchboard-Setup.exe \
+          (cd installer-output && sha256sum Switchboard-Setup.exe > Switchboard-Setup.exe.sha256)
+          { echo; echo "SHA-256: \`$(cut -d' ' -f1 installer-output/Switchboard-Setup.exe.sha256)\`"; } >> notes.md
+          gh release create "$v" installer-output/Switchboard-Setup.exe installer-output/Switchboard-Setup.exe.sha256 \
             --target "$GITHUB_SHA" --title "$v" --notes-file notes.md

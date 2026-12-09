@@ -6,6 +6,8 @@
 
 [Setup]
 AppName=Switchboard
+AppPublisher=Switchboard
+AppPublisherURL=https://github.com/m3lloo/switchboard
 AppVersion={#AppVersion}
 DefaultDirName={autopf}\Switchboard
 DefaultGroupName=Switchboard
