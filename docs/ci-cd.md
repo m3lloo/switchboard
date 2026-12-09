@@ -105,7 +105,7 @@ permission; the workflow default stays read-only.
             echo "$version already released, nothing to do"
             exit 0
           fi
-          awk -v v="${version#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          awk -v h="## [${version#v}]" 'index($0, h) == 1 {f=1; next} substr($0, 1, 4) == "## [" {f=0} f' CHANGELOG.md > notes.md
           test -s notes.md || { echo "CHANGELOG has no entry for $version"; exit 1; }
           gh release create "$version" --target "$GITHUB_SHA" --title "$version" --notes-file notes.md
 ```
